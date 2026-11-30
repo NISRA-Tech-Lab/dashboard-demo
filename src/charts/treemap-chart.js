@@ -154,7 +154,7 @@ export function treemapChart({
       type: "treemap",
       data: {
         datasets: [{
-          tree: tree,
+          data: tree,
           key: "value",
           groups: ["label"],
 
@@ -205,10 +205,11 @@ export function treemapChart({
             enabled: true,
             callbacks: {
               title: function(ctx) {
-                return `${ctx[0].raw.g}`;
+                return `${ctx[0].raw.label}`;
               },
               label: function(ctx) {
-                const formattedValue = Number(ctx.raw.v).toLocaleString("en-GB", 
+                
+                const formattedValue = Number(ctx.raw.value).toLocaleString("en-GB", 
                   {
                     minimumFractionDigits: label_dp,
                     maximumFractionDigits: label_dp,
