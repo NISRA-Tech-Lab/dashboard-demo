@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Launch Dashboard BuildR",
+            "type": "shell",
+            "command": "$code = Get-Command code -ErrorAction SilentlyContinue; if ($code) { $extensions = (Get-Content '.vscode/extensions.json' -Raw | ConvertFrom-Json).recommendations; $installed = @(code --list-extensions); foreach ($extension in $extensions) { if ($installed -notcontains $extension) { Write-Host \"Installing VS Code extension: $extension\"; code --install-extension $extension } } } else { Write-Warning 'VS Code CLI unavailable. Skipping extension installation.' }; $rscript = Get-Command Rscript.exe -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source; if (-not $rscript) { $rscript = Get-ChildItem 'C:/Program Files/R' -Filter Rscript.exe -Recurse -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName }; if (-not $rscript) { throw 'Rscript.exe could not be found. Please install R.' }; & $rscript '${workspaceFolder}/src/r/launch-ui.R'",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "runOptions": {
+                "runOn": "folderOpen"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": false
+            },
+            "problemMatcher": []
+        }
+    ]
+}

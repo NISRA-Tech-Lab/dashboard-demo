@@ -2,5 +2,12 @@
   "liveServer.settings.port": 5500,
   "liveServer.settings.root": "/",
   "r.interactive.executionTarget": "terminal",
-  "r.sessionWatcher": false
+  "r.sessionWatcher": false,
+  "auto-run-command.rules": [
+    {
+      "condition": "always",
+      "command": "extension.liveServer.goOnline",
+      "message": "Starting Live Server"
+    }
+  ]
 }

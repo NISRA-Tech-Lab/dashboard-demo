@@ -1,0 +1,8 @@
+{
+    "recommendations": [
+        "REditorSupport.r",
+        "ritwickdey.LiveServer",
+        "cweijan.vscode-office",
+        "gabrielgrinberg.auto-run-command"
+    ]
+}
